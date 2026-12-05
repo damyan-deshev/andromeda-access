@@ -1,23 +1,37 @@
 # Andromeda Access
 
-A current Mac app for an aging access-control installation. Manage cards, PINs, door permissions and controller events without keeping a Windows 7 laptop alive for the job.
+Трябваше да запиша няколко чипа за входа.
 
-Andromeda Access is an independent interoperability project for Polimex iCON controllers. It includes a local web interface, a Python CLI, and a persistent controller emulator. Installation names, IP addresses, bus IDs and door layouts live in your workspace.
+Входът ни е с контролери на Polimex, които се управляват през AndromedaTool - една Windows програма, дето си върши работата, когато успееш да се разбереш с всичко около нея. В моя случай „всичко около нея“ беше 12-годишно Lenovo с Windows 7, Wi-Fi, който не вижда хотспота на телефона, USB tethering с неподходящ протокол и Bluetooth слушалки с мнение по въпроса дали ще им работи микрофонът.
 
-## Try it with three simulated controllers
+Аз само да напомня, че задачата беше да запиша чипове, нали. До тоя момент вече можех да водя упражнения по инсталиране на драйвери.
 
-### Mac application
+По пътя се оказа и че бях насочил софтуера към адреса на лаптопа, вместо към контролера. Човекът, който го беше наковал така на ръка, бях аз. Естествено. Оправихме го, ама вече ми беше дошла една друга, съвсем умерена идея: да можем да правим всичко това направо от Mac-а.
 
-1. Download **Andromeda-Access-Demo-macOS-arm64-0.1.0.zip** from [Releases](https://github.com/damyan-deshev/andromeda-access/releases).
-2. Unzip it and move **Andromeda Access Demo.app** to Applications.
-3. Open it. The demo contains three controllers, three doors and card **123**, PIN **1234**.
-4. Open **Controllers → Present card**, enter `123`, and watch the granted event in **Events**.
+Та пуснах агентите да разнищят комуникацията, направихме си емулатор, вързахме оригиналната Andromeda към него и почнахме да сравняваме какво изпраща и какво записва. Накрая имах Mac приложение, Python CLI, три симулирани контролера и мнение за CRC на системите за достъп. Чиповете още си бяха същите, горките.
 
-The downloadable apps target Apple silicon and macOS 12 or later. They are signed ad hoc. On a first launch, macOS may require **System Settings → Privacy & Security → Open Anyway** after you attempt to open the app. Apple's [installation instructions](https://support.apple.com/en-us/102445) explain that flow. You can also run the source version below.
+Това тук е резултатът. Ако и вие сте домоуправител по неволя, или просто ви се е паднала такава инсталация, може да ви спести известно количество разговори с Device Manager.
 
-### From source
+<a id="try-it-with-three-simulated-controllers"></a>
 
-Python 3.11 or newer:
+## Да го видим какво прави
+
+Най-бързо става с **Andromeda Access Demo.app** от [Releases](https://github.com/damyan-deshev/andromeda-access/releases).
+
+1. Сваляте **Andromeda-Access-Demo-macOS-arm64-0.1.0.zip**.
+2. Разархивирате и местите **Andromeda Access Demo.app** в Applications.
+3. Пускате го. Вътре вече има три контролера, три врати и карта **123**, с PIN **1234**.
+4. Отивате в **Controllers → Present card**, подавате `123` и гледате събитието в **Events**.
+
+Демото си има отделна база и три емулатора: iCON50 с firmware 739, iCON110 и iCON130 с firmware 735. Съответно един, два и четири четци. Може да записвате карти, да им давате достъп, да го отнемате и да гледате какво се случва при следващото прочитане. За да има какво да дебъгваме, без да се налага някой да пази входната врата с крак.
+
+Готовите приложения са за **Apple silicon и macOS 12 или по-нов**. Подписани са ad hoc, та при първото отваряне macOS може да поиска да минете през **System Settings → Privacy & Security → Open Anyway**. Първо опитайте да отворите приложението, после потърсете бутона. [Apple описват стъпките тук](https://support.apple.com/en-us/102445).
+
+Има и [разходка през демото](docs/demo.md): нова карта, запис, прочитане, отнемане на достъп и съответните събития. Полезно е да я минете веднъж, преди да се захванете със собствената си инсталация.
+
+## Ако предпочитате терминала
+
+Python 3.11 или по-нов, един virtual environment и:
 
 ```sh
 git clone https://github.com/damyan-deshev/andromeda-access.git
@@ -28,49 +42,53 @@ python -m pip install -e .
 andromeda-access --data-dir runtime/try-it serve --demo --open
 ```
 
-The browser opens the same interface used by the Mac app. The demo uses persistent simulated iCON50, iCON110 and iCON130 profiles with firmware 739/735 and one, two and four readers. It stores its data under the selected directory's `demo` subfolder.
+Отваря се същият интерфейс в браузъра. Данните от тоя пример живеят в `runtime/try-it/demo` и си остават там между пусканията. Демек, ако сте отнели достъпа на картата, тя ще си го помни и след рестарт. Емулаторът проявява постоянство, което на моменти ми липсва при домашната електроника.
 
-Follow the [demo walkthrough](docs/demo.md) to create a card, program it, present it, revoke its access and inspect the resulting events.
+## С истинските контролери
 
-## Use with your installation
-
-Download **Andromeda Access.app** from the same release, or run:
+За вашата инсталация отваряте **Andromeda Access.app** от същия release. От терминала е:
 
 ```sh
 andromeda-access serve --open
 ```
 
-1. Join the controller's network. For a controller running its own Wi-Fi access point, join that Wi-Fi in macOS.
-2. Select **Discover** and add the controller, or create its connection profile under **Controllers**.
-3. Select **Connect** on the controller. This identifies it and starts event polling for that controller. **Read cards** reads its card database.
-4. Open **Doors** and map door names to the controller's reader lanes.
-5. Create or edit a card, assign doors, then select **Sync**. Review the change and choose **Write to controller**. The app reads the record back to verify it.
+После познатото упражнение:
 
-**Connect** selects one controller. **Start communication** polls all configured controllers. This supports installations where separate Wi-Fi networks expose different controllers at the same IP address.
+1. Свързвате компютъра към мрежата на контролера. Ако контролерът си излъчва собствен Wi-Fi, влизате в него от macOS.
+2. Давате **Discover** и добавяте намерения контролер. Може и да му въведете профила ръчно от **Controllers**.
+3. С **Connect** прочитате кой е отсреща и пускате комуникацията с него. **Read cards** сваля текущите му карти.
+4. В **Doors** давате имена на вратите и ги свързвате с четците.
+5. Създавате или редактирате карта, избирате за кои врати ще важи и натискате **Sync**. Преглеждате промяната, давате **Write to controller** и приложението прочита записа обратно, за да провери какво е останало в контролера.
 
-| Feature | Behavior |
-| --- | --- |
-| Cards | Labels, PINs, activation, reader permissions and time schedules |
-| Programming | Review a change, write once, verify through readback |
-| Events | Persist and deduplicate received events before acknowledgment |
-| Controller settings | Reader modes, master-card enrollment mode, clock and outputs |
-| Calendars | Time schedules and holiday lists supported by the identified model |
-| Migration | Import AndromedaTool JSON-lines exports and retain their metadata |
-| Data | Local SQLite workspace, dated backups and private JSON exports |
+**Connect** работи с избрания контролер. **Start communication** пуска обхождането на всички конфигурирани. **Stop communication** го спира.
 
-The operational codecs target the iCON200/TiCON200 card-controller family. Emulator-backed comparisons cover iCON50/739, iCON110/735 and iCON130/735. Unknown event details retain their raw payload for later interpretation. See [verification](docs/testing.md) for the tested behavior and [interoperability](docs/interoperability.md) for protocol sources and release scope.
+Това е полезно, когато всеки контролер си има собствена Wi-Fi мрежа и всичките живеят на един и същ IP адрес. Присъединявате се към съответната мрежа и избирате съответния контролер. Имената, адресите, bus ID-тата и връзките между врати и четци си ги задавате за вашата инсталация.
 
-## Your workspace
+Картите имат име, номер, PIN, активност, права за четците и времеви графици. Приложението пази събитията локално и потвърждава получаването им след записването. Има настройки за reader modes, master-card режим, часовник и изходи, както и графици и празнични дати според възможностите на модела.
 
-On macOS, the standard app stores data in `~/Library/Application Support/Andromeda Access/`. Demo uses the `demo` subfolder. **File → Show Workspace Folder** opens it.
+Комуникацията е за контролерите за карти от семейството iCON200/TiCON200. Сравненията с оригиналната програма минават през iCON50/739, iCON110/735 и iCON130/735. Непознатите детайли на събитията се запазват като сурови записи, за да има от какво да ги разтълкуваме после. Подробностите са в [проверките](docs/testing.md) и [описанието на съвместимостта](docs/interoperability.md).
 
-**Back up database** creates a dated SQLite backup. To restore one, quit the app and copy the backup into the workspace folder as `access.sqlite`. **Export workspace** writes a JSON file to Downloads and shows its path.
+## Къде си държи нещата
 
-For source runs, use `--data-dir PATH` or `ANDROMEDA_ACCESS_DATA` to select a workspace. The local interface binds to loopback and uses a fresh per-launch API token. The terminal prints the launch URL.
+На Mac работната база е в:
 
-## Standalone emulator
+```text
+~/Library/Application Support/Andromeda Access/
+```
 
-The emulator has TCP, WebSDK HTTP and UDP discovery interfaces. It persists cards, configuration, schedules, clocks, relay state, master enrollment and event queues. It can run independently from the operator interface:
+Демото ползва поддиректорията `demo`. **File → Show Workspace Folder** отваря правилната папка, та да не я издирвате из Library на ръка, като някакъв дигитален трюфел.
+
+**Back up database** прави SQLite копие с дата в името. За връщане от бекъп затваряте приложението и копирате избраното копие в работната папка под името `access.sqlite`.
+
+**Export workspace** записва JSON в Downloads и показва къде го е сложил.
+
+При пускане от кода може да изберете друга папка с `--data-dir PATH` или `ANDROMEDA_ACCESS_DATA`. Локалният уеб интерфейс слуша на loopback адрес и получава нов API token при всяко стартиране. Терминалът отпечатва URL-а за отваряне.
+
+## Контролери по собствено производство
+
+В смисъл, емулаторът. Платки още не съм почнал да правя. Засега.
+
+Може да го пуснете отделно от интерфейса. Има TCP, HTTP WebSDK и UDP discovery, а в постоянната му памет живеят карти, настройки, графици, часовник, състояние на релетата, master-card режим и опашка със събития.
 
 ```sh
 andromeda-emulator \
@@ -81,22 +99,24 @@ andromeda-emulator \
   --launch-info runtime/emulator/launch.json
 ```
 
-In another terminal, with the virtual environment active:
+В друг терминал, с активирания virtual environment:
 
 ```sh
 andromeda-access --data-dir runtime/operator save-controller @examples/local-controller.json
 andromeda-access --data-dir runtime/operator serve --open
 ```
 
-Connect to the sample profile, add a door and program a card. Then simulate its presentation:
+Свързвате се към примерния профил, добавяте врата и записвате карта. После може да я „доближите“ до четеца с тая високоразвита форма на радиокомуникация:
 
 ```sh
 python examples/present_card.py runtime/emulator/launch.json 123 --address 1
 ```
 
-See the [emulator guide](docs/emulator.md) for profile fields, the control API, fault injection and repeatable testing. All emulator listeners bind to `127.0.0.1`.
+Всички слушащи интерфейси на емулатора са вързани към `127.0.0.1`. В [ръководството му](docs/emulator.md) има полетата на профилите, control API-то, подаването на грешки и примерите за повторяеми тестове.
 
-## CLI
+Това последното ни трябваше, защото сговорчивият емулатор лесно може да те убеди, че си написал прекрасен софтуер. Та му правим и номера: TCP отговори на парчета, грешен CRC, пълна памет, зает контролер, изгубено потвърждение на запис. Да видим колко прекрасен ще остане тогава.
+
+## Още терминал, за желаещите
 
 ```sh
 andromeda-access discover
@@ -108,23 +128,31 @@ andromeda-access backup /path/to/backup.sqlite
 andromeda-access export /path/to/workspace.json
 ```
 
-`save-controller`, `save-door` and `save-card` accept JSON or `@file.json`. `plan CONTROLLER_ID CARD_ID` prepares a change; `apply OPERATION_ID --execute` writes it. Each command provides `--help`.
+`save-controller`, `save-door` и `save-card` приемат JSON или `@file.json`. С `plan CONTROLLER_ID CARD_ID` подготвяте промяната, а с `apply OPERATION_ID --execute` я записвате. Всяка команда си има `--help`.
 
-`import-tool /path/to/export.jsonl` imports JSON lines with `_table` plus the original Firebird column names. Supported tables are `PORTS`, `CONTROLLERS`, `DOORS`, `USERS`, `USERS_DOORS`, `EVENTS` and `EVENT_TYPES`. Imports are transactional and recognized by file fingerprint.
+С `import-tool /path/to/export.jsonl` се вкарва JSON-lines експорт от AndromedaTool. Всеки ред съдържа `_table` и оригиналните имена на колоните от Firebird. Поддържат се `PORTS`, `CONTROLLERS`, `DOORS`, `USERS`, `USERS_DOORS`, `EVENTS` и `EVENT_TYPES`. Импортът минава в транзакция и разпознава вече вкаран файл по отпечатъка му. Метаданните от старите записи се запазват.
 
-## Build and test
+## Преди да кажем „бачка“
+
+Пуснахме оригиналната Windows Andromeda срещу същия емулатор и сравнихме резултатите. Трите команди за запис на карта съвпадат байт по байт. Дванайсетте записани събития също съвпадат по време, тип, карта, четец и разпознаване на потребителя. Тези синтетични записи са във фикстурите на тестовете.
+
+Общо тестовете са 27. Минават на Ubuntu и macOS с Python 3.11 и 3.12. Може да ги пуснете и вие:
 
 ```sh
 source .venv/bin/activate
 python -m unittest discover -s tests -v
 ```
 
-The [Mac build guide](docs/build-macos.md) gives the pinned Python runtime and commands used for the arm64 release. `python native/build_macos.py` produces both `.app` bundles under `dist/`, including the runtime, dependency notices and Cocoa/WebKit launcher. The builder checks the runtime against its reviewed license inventory.
+За сглобяване на Mac приложенията има [build инструкции](docs/build-macos.md) с точния Python runtime и зависимости за arm64 release-а. `python native/build_macos.py` произвежда двете `.app` приложения в `dist/`, заедно с runtime-а, лицензните текстове и Cocoa/WebKit прозореца. Преди да ги пакетира, проверява дали runtime-ът съответства на описаните зависимости и лицензи.
 
-The original Windows application's three card-write packets and twelve persisted events are synthetic comparison fixtures in the test suite.
+Ако добавяте поведение по протокола, сложете синтетичен пример и посочете документацията или наблюденията, на които стъпва. [Тук са нещата за принос към проекта](CONTRIBUTING.md).
 
-For changes to protocol behavior, include a synthetic fixture and explain the wire format or public documentation supporting it. See [contributing](CONTRIBUTING.md).
+## Чуждият труд, върху който стъпва това
 
-## License and credits
+Кодът на приложението е под [MIT лиценз](LICENSE). Лицензите и известията за вложените зависимости са [тук](THIRD_PARTY_NOTICES.md).
 
-The implementation is [MIT licensed](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md) cover bundled dependencies. The [Polimex WebSDK reference](https://websdk.polimex.online/docs/) documents much of the controller protocol. Polimex, iCON and AndromedaTool names identify compatibility targets; this project is independently maintained.
+Polimex имат [публична WebSDK документация](https://websdk.polimex.online/docs/), която описва голяма част от комуникацията. Тя ни беше полезна. Полезни бяха и оригиналната програма, REA, Codex и Astra, с които стигнахме от „дай да запишем един чип“ до това хранилище.
+
+Проектът се поддържа независимо. Имената Polimex, iCON и AndromedaTool са посочени за съвместимостта с техните продукти.
+
+Надявам се да спести на още някого един двубой с Windows 7. Моят опонент се оказа доста издръжлив.
