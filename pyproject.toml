@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "andromeda-access"
+version = "0.1.0"
+description = "Portable local management for Polimex Andromeda access controllers"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dependencies = ["psutil>=6.1"]
+
+[project.optional-dependencies]
+mac-build = ["pyinstaller==6.22.3", "psutil==7.2.2"]
+
+[project.scripts]
+andromeda-access = "andromeda_access.cli:main"
+andromeda-emulator = "andromeda_access.emulator:main"
+
+[tool.setuptools.package-data]
+andromeda_access = ["static/*"]
+andromeda_protocols = ["event-wire-map.json"]

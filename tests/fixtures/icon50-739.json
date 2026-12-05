@@ -1,0 +1,11 @@
+{
+  "description": "Observed iCON50 firmware739 response fields; serial normalized to1001. Native status/layout fixture, 2026-12-05.",
+  "version": "0102010000010703090000010000030100000208000100010502060003000506",
+  "responses": {
+    "f5": "01",
+    "fc": "00",
+    "f6": "010000000000000000000000",
+    "fb": "01000600",
+    "f8": "0055000000"
+  }
+}

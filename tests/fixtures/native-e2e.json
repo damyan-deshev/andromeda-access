@@ -1,0 +1,189 @@
+{
+  "description": "Original AndromedaTool 2.736.0.102 running on Windows7 against three local emulator profiles, normal UI Send and native Firebird event persistence.",
+  "binary_sha256": "4ddbe9a30631690c20e3399b3d99d39f42be325c4a56e81127cac143e36dc67f",
+  "profiles": [
+    {
+      "address": 1,
+      "hardware": 12,
+      "firmware": 739,
+      "serial": 1001,
+      "readers": 1,
+      "inputs": 1,
+      "outputs": 3,
+      "max_cards": 1526,
+      "max_events": 3056,
+      "time_schedules": 0
+    },
+    {
+      "address": 2,
+      "hardware": 6,
+      "firmware": 735,
+      "serial": 1002,
+      "readers": 2,
+      "inputs": 3,
+      "outputs": 2
+    },
+    {
+      "address": 3,
+      "hardware": 17,
+      "firmware": 735,
+      "serial": 1003,
+      "readers": 4,
+      "inputs": 6,
+      "outputs": 4
+    }
+  ],
+  "native_d1_requests": [
+    "cb02d10000000000000001020301020304000000000303020500ce",
+    "cb01d10000000000000001020301020304000000000101010109ce",
+    "cb03d10000000000000001020301020304000000000303010009ce"
+  ],
+  "event_payloads": [
+    {
+      "address": 2,
+      "payload": "00000000080000000001045421150705122600000000000000010203010000"
+    },
+    {
+      "address": 1,
+      "payload": "00000000080000000001045421150705122600000000000000010203010000"
+    },
+    {
+      "address": 3,
+      "payload": "00000000080000000001045321150705122600000000000000010203010000"
+    },
+    {
+      "address": 2,
+      "payload": "00000000080000000002045421150705122600000000000000040506010000"
+    },
+    {
+      "address": 1,
+      "payload": "00000000080000000002045421150705122600000000000000040506010000"
+    },
+    {
+      "address": 3,
+      "payload": "00000000080000000002045321150705122600000000000000040506010000"
+    },
+    {
+      "address": 2,
+      "payload": "00000000080000000003035122150705122600000000000000010203011234"
+    },
+    {
+      "address": 1,
+      "payload": "00000000080000000003035122150705122600000000000000010203011234"
+    },
+    {
+      "address": 3,
+      "payload": "00000000080000000003035122150705122600000000000000010203011234"
+    },
+    {
+      "address": 2,
+      "payload": "00000100080000000004045122150705122600000000000000040506010000"
+    },
+    {
+      "address": 1,
+      "payload": "00000100080000000004045122150705122600000000000000040506010000"
+    },
+    {
+      "address": 3,
+      "payload": "00000100080000000004045122150705122600000000000000040506010000"
+    }
+  ],
+  "native_events": [
+    {
+      "controller_address": 2,
+      "event_type": 4,
+      "card": "0000000123",
+      "reader": 1,
+      "timestamp": "2026-12-05T15:21:54",
+      "known_card": true
+    },
+    {
+      "controller_address": 1,
+      "event_type": 4,
+      "card": "0000000123",
+      "reader": 1,
+      "timestamp": "2026-12-05T15:21:54",
+      "known_card": true
+    },
+    {
+      "controller_address": 3,
+      "event_type": 4,
+      "card": "0000000123",
+      "reader": 1,
+      "timestamp": "2026-12-05T15:21:53",
+      "known_card": true
+    },
+    {
+      "controller_address": 2,
+      "event_type": 4,
+      "card": "0000000456",
+      "reader": 1,
+      "timestamp": "2026-12-05T15:21:54",
+      "known_card": false
+    },
+    {
+      "controller_address": 1,
+      "event_type": 4,
+      "card": "0000000456",
+      "reader": 1,
+      "timestamp": "2026-12-05T15:21:54",
+      "known_card": false
+    },
+    {
+      "controller_address": 3,
+      "event_type": 4,
+      "card": "0000000456",
+      "reader": 1,
+      "timestamp": "2026-12-05T15:21:53",
+      "known_card": false
+    },
+    {
+      "controller_address": 2,
+      "event_type": 3,
+      "card": "0000000123",
+      "reader": 1,
+      "timestamp": "2026-12-05T15:22:51",
+      "known_card": true
+    },
+    {
+      "controller_address": 1,
+      "event_type": 3,
+      "card": "0000000123",
+      "reader": 1,
+      "timestamp": "2026-12-05T15:22:51",
+      "known_card": true
+    },
+    {
+      "controller_address": 3,
+      "event_type": 3,
+      "card": "0000000123",
+      "reader": 1,
+      "timestamp": "2026-12-05T15:22:51",
+      "known_card": true
+    },
+    {
+      "controller_address": 2,
+      "event_type": 4,
+      "card": "0000000456",
+      "reader": 1,
+      "timestamp": "2026-12-05T15:22:51",
+      "known_card": false
+    },
+    {
+      "controller_address": 1,
+      "event_type": 4,
+      "card": "0000000456",
+      "reader": 1,
+      "timestamp": "2026-12-05T15:22:51",
+      "known_card": false
+    },
+    {
+      "controller_address": 3,
+      "event_type": 4,
+      "card": "0000000456",
+      "reader": 1,
+      "timestamp": "2026-12-05T15:22:51",
+      "known_card": false
+    }
+  ]
+}

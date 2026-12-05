@@ -1,0 +1,7 @@
+{
+  "label": "Local iCON50 emulator",
+  "host": "127.0.0.1",
+  "port": 15101,
+  "bus_address": 1,
+  "network_hint": "Loopback"
+}

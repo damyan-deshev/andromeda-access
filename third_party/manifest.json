@@ -1,0 +1,47 @@
+{
+  "python": {
+    "version": "3.12.11",
+    "distribution": "python-build-standalone",
+    "release": "20250818",
+    "target": "aarch64-apple-darwin-pgo+lto",
+    "archive_sha256": "29fb93c5166340d0d68a77f3aef2bdb8fd65a988e84746ce69d8cd5ec6b57a27",
+    "upstream": "https://github.com/astral-sh/python-build-standalone/releases/tag/20250818",
+    "code_sections_match": true,
+    "stdlib_sources": "https://github.com/python/cpython/tree/v3.12.11",
+    "code_section_sha256": "b434b362d05bdc07e4f10242276a58d43babe6e882ab71cea3f9246b544f1f1c"
+  },
+  "psutil": {
+    "version": "7.2.2",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/giampaolo/psutil"
+  },
+  "pyinstaller": {
+    "version": "6.22.3",
+    "bootloader_license": "GPL-2.0-or-later with bootloader exception",
+    "runtime_hooks_license": "Apache-2.0",
+    "source": "https://github.com/pyinstaller/pyinstaller/tree/v6.22.3"
+  },
+  "licenses": {
+    "apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "blake2-cc0-notice.txt": "baf2bbe174264256206738e19896bfa2a7b917857184df54c84d76c9deb909b2",
+    "cc0-1.0.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "hacl-mit.txt": "94ed6e91779fbc66690f3891e7ae5f1778330dbe702d348f46737822bb6b9c8a",
+    "karamel-apache-notice.txt": "c4c75e128e840e4e77f8a0c481212a29aa89b4f8b72b587982d047f3e8b19ac2",
+    "psutil.txt": "b89c063b3786e28e0c0a38f1931db61fed35e69dd2a2966fbecffee0f46c8d10",
+    "pyinstaller-runtime-notices.txt": "f8336e4ec0e7a715b8078e0a25984e093bc73e68e7401c9ad1a968b3717d8911",
+    "pyinstaller.txt": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64",
+    "python-bzip2.txt": "1f38bbc7caacafd65169276d759c0d88c991b753b643ce35d0e45ea1971dd441",
+    "python-cpython.txt": "86e61415828a8b5b06ec8d024e6f086ce155a8b85fd0c419c0ba4dc004e74fdd",
+    "python-expat.txt": "122f2c27000472a201d337b9b31f7eb2b52d091b02857061a8880371612d9534",
+    "python-libedit.txt": "29cea33c32bbc9785142386377915612a2fa786482c46843383384aded2e09b1",
+    "python-libffi.txt": "deaf3a42effb551a5b140fa9afefed183a27f1341c6d1bf430d106a5e6931fc0",
+    "python-liblzma.txt": "828d5b508798d6a95c1c08ce5eee517a84ed1bda14eac58c440b6bce2c5cf1ca",
+    "python-libuuid.txt": "122ee1f7e258f2c3c0e538a75c037684f420454bf3850ddc74ce750bbf5fe86b",
+    "python-mpdecimal.txt": "669512af7219f58be03a398766d7c9da11a3b3df9d3f05cb74c5ceca25c8da3b",
+    "python-ncurses.txt": "87a4c4442337b8968ef956031c406b74f9cb7149b7ba87311bdaba534816201c",
+    "python-openssl-3.txt": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+    "python-sqlite.txt": "38bef3d28b24f145ea293bd3b6eb4b20396982abc8303128fb493986ea5bc719",
+    "python-stdlib.txt": "341832873fd316a37927e79385093fbbfd40a467428480835fe435a80cadf4e5",
+    "python-zlib.txt": "818922b2620f12801a12bf78e399644a30990e66824abd8ca8ec24d451d6f92c"
+  }
+}
